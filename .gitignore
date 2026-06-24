@@ -1,0 +1,7 @@
+.venv/
+logs/
+.user.yml
+target/
+dbt_packages/
+site/
+.DS_Store

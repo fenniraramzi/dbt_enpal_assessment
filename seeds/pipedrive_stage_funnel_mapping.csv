@@ -1,0 +1,10 @@
+stage_id,stage_order,kpi_name,funnel_step,funnel_sort_order
+1,1,Lead Generation,Step 1,1
+2,2,Qualified Lead,Step 2,2
+3,3,Needs Assessment,Step 3,4
+4,4,Proposal/Quote Preparation,Step 4,6
+5,5,Negotiation,Step 5,7
+6,6,Closing,Step 6,8
+7,7,Implementation/Onboarding,Step 7,9
+8,8,Follow-up/Customer Success,Step 8,10
+9,9,Renewal/Expansion,Step 9,11

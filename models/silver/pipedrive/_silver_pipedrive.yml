@@ -1,0 +1,150 @@
+version: 2
+
+models:
+  - name: slv_pipedrive__activity_types
+    description: Deduplicated and typed Pipedrive activity type lookup.
+    columns:
+      - name: activity_type_id
+        data_tests:
+          - not_null
+          - unique
+      - name: activity_type_key
+        data_tests:
+          - not_null
+          - unique
+
+  - name: slv_pipedrive__activities
+    description: Deduplicated Pipedrive activity records at one row per distinct activity event.
+    columns:
+      - name: activity_event_id
+        data_tests:
+          - not_null
+          - unique
+      - name: activity_type_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('slv_pipedrive__activity_types')
+                field: activity_type_key
+      - name: assigned_user_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('slv_pipedrive__users')
+                field: user_id
+
+  - name: slv_pipedrive__activity_events
+    description: Enriched activity event stream with type and assigned-user attributes.
+    columns:
+      - name: activity_event_id
+        data_tests:
+          - not_null
+          - unique
+      - name: deal_id
+        description: Source activity deal ID. This currently has very low overlap with deal_changes.deal_id and should not be forced into the deal-stage funnel.
+
+  - name: slv_pipedrive__deal_changes
+    description: Deduplicated deal field-change event stream.
+    columns:
+      - name: deal_change_event_id
+        data_tests:
+          - not_null
+          - unique
+      - name: deal_id
+        data_tests:
+          - not_null
+      - name: field_key
+        description: Source field changed on the deal. The accepted-values test monitors the four fields present in this extract as a warning, not as a closed production contract.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['add_time', 'lost_reason', 'stage_id', 'user_id']
+              config:
+                severity: warn
+
+  - name: slv_pipedrive__deal_created_events
+    description: One deal creation record per deal, derived from add_time field-change events.
+    columns:
+      - name: deal_id
+        data_tests:
+          - not_null
+          - unique
+      - name: add_time_event_count
+        description: Count of add_time events found for the deal. Values above 1 indicate source inconsistency.
+
+  - name: slv_pipedrive__deal_lost_reason_events
+    description: Deal lost-reason event stream with decoded lost reason labels.
+    columns:
+      - name: deal_change_event_id
+        data_tests:
+          - not_null
+          - unique
+      - name: lost_reason_id
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+
+  - name: slv_pipedrive__deal_owner_events
+    description: Deal owner change event stream with decoded owner user attributes.
+    columns:
+      - name: deal_change_event_id
+        data_tests:
+          - not_null
+          - unique
+      - name: owner_user_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('slv_pipedrive__users')
+                field: user_id
+
+  - name: slv_pipedrive__deal_stage_events
+    description: Deal stage change event stream with decoded funnel stage names.
+    columns:
+      - name: deal_change_event_id
+        data_tests:
+          - not_null
+          - unique
+      - name: stage_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('slv_pipedrive__stages')
+                field: stage_id
+
+  - name: slv_pipedrive__deal_stage_first_entries
+    description: First time each deal reached each funnel stage. This is the clean silver input for future gold funnel facts.
+    columns:
+      - name: deal_change_event_id
+        data_tests:
+          - not_null
+          - unique
+
+  - name: slv_pipedrive__fields
+    description: Deduplicated Pipedrive deal field metadata.
+    columns:
+      - name: field_id
+        data_tests:
+          - not_null
+          - unique
+      - name: field_key
+        data_tests:
+          - not_null
+          - unique
+
+  - name: slv_pipedrive__stages
+    description: Deduplicated Pipedrive funnel stages.
+    columns:
+      - name: stage_id
+        data_tests:
+          - not_null
+          - unique
+
+  - name: slv_pipedrive__users
+    description: Deduplicated Pipedrive users.
+    columns:
+      - name: user_id
+        data_tests:
+          - not_null
+          - unique

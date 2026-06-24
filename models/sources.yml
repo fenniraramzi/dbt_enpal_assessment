@@ -4,5 +4,88 @@ sources:
   - name: postgres_public
     database: postgres
     schema: public
+    description: Raw Pipedrive CRM extract loaded into the local Postgres public schema.
     tables:
       - name: activity
+        description: Raw Pipedrive activity/task records, including sales calls and follow-up calls.
+        columns:
+          - name: activity_id
+            description: Source activity identifier. Not unique in the current extract.
+            data_tests:
+              - not_null
+          - name: type
+            description: Activity type key that maps to activity_types.type.
+            data_tests:
+              - not_null
+          - name: assigned_to_user
+            description: User assigned to the activity.
+            data_tests:
+              - not_null
+          - name: deal_id
+            description: Deal identifier associated with the activity in the source extract.
+            data_tests:
+              - not_null
+          - name: done
+            description: Whether the activity is completed.
+            data_tests:
+              - not_null
+          - name: due_to
+            description: Activity due timestamp.
+            data_tests:
+              - not_null
+      - name: activity_types
+        description: Lookup table for activity type keys and labels.
+        columns:
+          - name: id
+            data_tests:
+              - not_null
+              - unique
+          - name: type
+            data_tests:
+              - not_null
+              - unique
+      - name: deal_changes
+        description: Raw deal field-change event history from Pipedrive.
+        columns:
+          - name: deal_id
+            data_tests:
+              - not_null
+          - name: change_time
+            data_tests:
+              - not_null
+          - name: changed_field_key
+            data_tests:
+              - not_null
+          - name: new_value
+            description: New source value after the field change. This may be null when a field is cleared.
+      - name: fields
+        description: Metadata for deal fields present in the change history.
+        columns:
+          - name: id
+            data_tests:
+              - not_null
+              - unique
+          - name: field_key
+            data_tests:
+              - not_null
+              - unique
+      - name: stages
+        description: Pipedrive funnel stage lookup.
+        columns:
+          - name: stage_id
+            data_tests:
+              - not_null
+              - unique
+          - name: stage_name
+            data_tests:
+              - not_null
+      - name: users
+        description: Pipedrive users and deal/activity owners.
+        columns:
+          - name: id
+            data_tests:
+              - not_null
+              - unique
+          - name: email
+            data_tests:
+              - not_null
