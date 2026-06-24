@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: brz_pipedrive__activity
+    description: Bronze mirror of raw Pipedrive activity records. Keeps raw grain and duplicated loads intact.
+  - name: brz_pipedrive__activity_types
+    description: Bronze mirror of raw Pipedrive activity type lookup records.
+  - name: brz_pipedrive__deal_changes
+    description: Bronze mirror of raw Pipedrive deal field-change history. Keeps raw grain and duplicated loads intact.
+  - name: brz_pipedrive__fields
+    description: Bronze mirror of raw Pipedrive deal field metadata.
+  - name: brz_pipedrive__stages
+    description: Bronze mirror of raw Pipedrive funnel stage lookup records.
+  - name: brz_pipedrive__users
+    description: Bronze mirror of raw Pipedrive user records.

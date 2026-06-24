@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980" role="img" aria-labelledby="title desc">
+  <title id="title">Pipedrive medallion lineage</title>
+  <desc id="desc">Lineage from Pipedrive PostgreSQL source tables through bronze, silver, gold, and the monthly sales funnel report.</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .title { font: 700 34px Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 17px Arial, sans-serif; fill: #475569; }
+      .layer-title { font: 700 20px Arial, sans-serif; fill: #ffffff; }
+      .layer-subtitle { font: 400 13px Arial, sans-serif; fill: #e2e8f0; }
+      .group-title { font: 700 15px Arial, sans-serif; fill: #0f172a; }
+      .model { font: 500 13px "Courier New", monospace; fill: #1e293b; }
+      .small { font: 400 12px Arial, sans-serif; fill: #64748b; }
+      .arrow { fill: none; stroke: #64748b; stroke-width: 2.5; marker-end: url(#arrow); }
+      .flow-label { font: 700 12px Arial, sans-serif; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="980" fill="#f8fafc"/>
+  <text x="56" y="62" class="title">Pipedrive CRM Datamart Lineage</text>
+  <text x="56" y="92" class="subtitle">From raw CRM extracts to reusable business models and the requested monthly funnel</text>
+
+  <!-- Layer headers -->
+  <g filter="url(#shadow)">
+    <rect x="45" y="125" width="245" height="72" rx="10" fill="#334155"/>
+    <rect x="320" y="125" width="245" height="72" rx="10" fill="#9a6a18"/>
+    <rect x="595" y="125" width="350" height="72" rx="10" fill="#64748b"/>
+    <rect x="975" y="125" width="385" height="72" rx="10" fill="#087f73"/>
+    <rect x="1390" y="125" width="165" height="72" rx="10" fill="#2563a8"/>
+  </g>
+
+  <text x="65" y="155" class="layer-title">SOURCE</text>
+  <text x="65" y="179" class="layer-subtitle">PostgreSQL / public</text>
+  <text x="340" y="155" class="layer-title">BRONZE</text>
+  <text x="340" y="179" class="layer-subtitle">Raw dbt-controlled mirrors</text>
+  <text x="615" y="155" class="layer-title">SILVER</text>
+  <text x="615" y="179" class="layer-subtitle">Clean CRM entities and event streams</text>
+  <text x="995" y="155" class="layer-title">GOLD</text>
+  <text x="995" y="179" class="layer-subtitle">Business-facing dimensions and facts</text>
+  <text x="1410" y="155" class="layer-title">OUTPUT</text>
+  <text x="1410" y="179" class="layer-subtitle">Reporting</text>
+
+  <!-- Source -->
+  <g filter="url(#shadow)">
+    <rect x="45" y="225" width="245" height="410" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  </g>
+  <text x="65" y="255" class="group-title">Pipedrive source tables</text>
+  <rect x="65" y="278" width="205" height="42" rx="6" fill="#f1f5f9"/>
+  <text x="82" y="304" class="model">activity</text>
+  <rect x="65" y="332" width="205" height="42" rx="6" fill="#f1f5f9"/>
+  <text x="82" y="358" class="model">activity_types</text>
+  <rect x="65" y="386" width="205" height="42" rx="6" fill="#f1f5f9"/>
+  <text x="82" y="412" class="model">deal_changes</text>
+  <rect x="65" y="440" width="205" height="42" rx="6" fill="#f1f5f9"/>
+  <text x="82" y="466" class="model">fields</text>
+  <rect x="65" y="494" width="205" height="42" rx="6" fill="#f1f5f9"/>
+  <text x="82" y="520" class="model">stages</text>
+  <rect x="65" y="548" width="205" height="42" rx="6" fill="#f1f5f9"/>
+  <text x="82" y="574" class="model">users</text>
+  <text x="65" y="616" class="small">Source shape and issues are preserved.</text>
+
+  <!-- Bronze -->
+  <g filter="url(#shadow)">
+    <rect x="320" y="225" width="245" height="410" rx="10" fill="#ffffff" stroke="#e7c06a"/>
+  </g>
+  <text x="340" y="255" class="group-title">public_bronze</text>
+  <rect x="340" y="278" width="205" height="42" rx="6" fill="#fff8e6"/>
+  <text x="353" y="304" class="model">brz__activity</text>
+  <rect x="340" y="332" width="205" height="42" rx="6" fill="#fff8e6"/>
+  <text x="353" y="358" class="model">brz__activity_types</text>
+  <rect x="340" y="386" width="205" height="42" rx="6" fill="#fff8e6"/>
+  <text x="353" y="412" class="model">brz__deal_changes</text>
+  <rect x="340" y="440" width="205" height="42" rx="6" fill="#fff8e6"/>
+  <text x="353" y="466" class="model">brz__fields</text>
+  <rect x="340" y="494" width="205" height="42" rx="6" fill="#fff8e6"/>
+  <text x="353" y="520" class="model">brz__stages</text>
+  <rect x="340" y="548" width="205" height="42" rx="6" fill="#fff8e6"/>
+  <text x="353" y="574" class="model">brz__users</text>
+  <text x="340" y="616" class="small">Full refresh, explicit source columns.</text>
+
+  <!-- Silver -->
+  <g filter="url(#shadow)">
+    <rect x="595" y="225" width="350" height="620" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  </g>
+  <text x="615" y="255" class="group-title">public_silver</text>
+
+  <rect x="615" y="278" width="310" height="126" rx="8" fill="#f1f5f9"/>
+  <text x="633" y="304" class="group-title">Activity stream</text>
+  <text x="633" y="330" class="model">slv__activities</text>
+  <text x="633" y="354" class="model">slv__activity_events</text>
+  <text x="633" y="378" class="model">slv__activity_types</text>
+
+  <rect x="615" y="420" width="310" height="250" rx="8" fill="#f1f5f9"/>
+  <text x="633" y="446" class="group-title">Deal lifecycle stream</text>
+  <text x="633" y="472" class="model">slv__deal_changes</text>
+  <text x="633" y="496" class="model">slv__deal_created_events</text>
+  <text x="633" y="520" class="model">slv__deal_stage_events</text>
+  <text x="633" y="544" class="model">slv__deal_stage_first_entries</text>
+  <text x="633" y="568" class="model">slv__deal_owner_events</text>
+  <text x="633" y="592" class="model">slv__deal_lost_reason_events</text>
+  <text x="633" y="632" class="small">Deduplicated and split by business event.</text>
+
+  <rect x="615" y="686" width="310" height="125" rx="8" fill="#f1f5f9"/>
+  <text x="633" y="712" class="group-title">Reference entities</text>
+  <text x="633" y="738" class="model">slv__stages</text>
+  <text x="633" y="762" class="model">slv__users</text>
+  <text x="633" y="786" class="model">slv__fields</text>
+
+  <!-- Gold -->
+  <g filter="url(#shadow)">
+    <rect x="975" y="225" width="385" height="620" rx="10" fill="#ffffff" stroke="#79cfc5"/>
+  </g>
+  <text x="995" y="255" class="group-title">public_gold</text>
+
+  <rect x="995" y="278" width="345" height="154" rx="8" fill="#e9f8f5"/>
+  <text x="1013" y="304" class="group-title">Dimensions</text>
+  <text x="1013" y="330" class="model">dim__deals</text>
+  <text x="1175" y="330" class="model">dim__stages</text>
+  <text x="1013" y="358" class="model">dim__users</text>
+  <text x="1175" y="358" class="model">dim__activity_types</text>
+  <text x="1013" y="402" class="small">Current business context and lookup labels.</text>
+
+  <rect x="995" y="448" width="345" height="256" rx="8" fill="#e9f8f5"/>
+  <text x="1013" y="474" class="group-title">Facts</text>
+  <text x="1013" y="502" class="model">fct__deal_stage_entries</text>
+  <text x="1013" y="532" class="small">First stage reached per deal and stage</text>
+  <text x="1013" y="566" class="model">fct__deal_stage_transitions</text>
+  <text x="1013" y="596" class="small">Every deal stage episode</text>
+  <text x="1013" y="630" class="model">fct__activity_events</text>
+  <text x="1013" y="660" class="model">fct__activity_funnel_entries</text>
+  <text x="1013" y="686" class="small">Earliest Sales Call entry per source deal reference</text>
+
+  <rect x="995" y="720" width="345" height="91" rx="8" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="1013" y="748" class="group-title">Mapping seeds</text>
+  <text x="1013" y="774" class="model">stage + activity funnel mappings</text>
+  <text x="1013" y="797" class="small">Business labels, sub-steps and sort order</text>
+
+  <!-- Output -->
+  <g filter="url(#shadow)">
+    <rect x="1390" y="320" width="165" height="206" rx="10" fill="#ffffff" stroke="#93c5fd"/>
+  </g>
+  <rect x="1410" y="342" width="125" height="118" rx="8" fill="#eaf3ff"/>
+  <text x="1424" y="370" class="group-title">Monthly funnel</text>
+  <text x="1424" y="400" class="model">rep_sales_</text>
+  <text x="1424" y="422" class="model">funnel_</text>
+  <text x="1424" y="444" class="model">monthly</text>
+  <text x="1410" y="486" class="small">One month and</text>
+  <text x="1410" y="504" class="small">funnel step</text>
+
+  <!-- Layer flow arrows -->
+  <path d="M290 430 L320 430" class="arrow"/>
+  <path d="M565 430 L595 430" class="arrow"/>
+  <path d="M945 520 L975 520" class="arrow"/>
+  <path d="M1360 420 L1390 420" class="arrow"/>
+  <text x="296" y="416" class="flow-label">COPY</text>
+  <text x="568" y="416" class="flow-label">CLEAN</text>
+  <text x="948" y="506" class="flow-label">MODEL</text>
+  <text x="1363" y="406" class="flow-label">SERVE</text>
+
+  <!-- Footer notes -->
+  <rect x="45" y="880" width="1510" height="62" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <circle cx="70" cy="911" r="7" fill="#dc2626"/>
+  <text x="88" y="906" class="group-title">Intentional boundary</text>
+  <text x="88" y="927" class="small">The activity source deal reference is retained for activity grouping, but it is not forced into a foreign-key relationship with the deal dimension because the sample IDs barely overlap.</text>
+</svg>

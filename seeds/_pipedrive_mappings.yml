@@ -1,0 +1,34 @@
+version: 2
+
+seeds:
+  - name: pipedrive_stage_funnel_mapping
+    description: Business mapping from Pipedrive stage IDs to the required funnel KPI labels and ordering.
+    columns:
+      - name: stage_id
+        data_tests:
+          - not_null
+          - unique
+      - name: funnel_step
+        data_tests:
+          - not_null
+          - unique
+      - name: funnel_sort_order
+        data_tests:
+          - not_null
+          - unique
+
+  - name: pipedrive_activity_funnel_mapping
+    description: Business mapping from Pipedrive activity type keys to the required Sales Call funnel sub-steps.
+    columns:
+      - name: activity_type_key
+        data_tests:
+          - not_null
+          - unique
+      - name: funnel_step
+        data_tests:
+          - not_null
+          - unique
+      - name: funnel_sort_order
+        data_tests:
+          - not_null
+          - unique
